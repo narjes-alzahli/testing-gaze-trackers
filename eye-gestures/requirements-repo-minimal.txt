@@ -1,0 +1,12 @@
+# Minimal deps for EyeGestures repo examples only (simple_example_v2/v3).
+# Use from EyeGestures dir: pip install -r ../eye-gestures/requirements-repo-minimal.txt
+# Then: pip install -e .
+# Much faster than the repo’s full requirements.txt (no matplotlib, pycocotools, etc.).
+
+numpy
+opencv-python
+mediapipe==0.10.8
+scikit-learn
+scipy
+pygame
+setuptools

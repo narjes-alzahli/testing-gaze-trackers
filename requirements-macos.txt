@@ -1,0 +1,5 @@
+# Use this on macOS to avoid building dlib (CMake/pybind11 compatibility issues).
+# dlib-bin provides pre-built wheels; same Python API as dlib.
+numpy>=1.19.0
+opencv-python>=4.5.0
+dlib-bin>=19.24.0

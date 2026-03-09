@@ -1,0 +1,8 @@
+.venv/
+.venv-eyegestures/
+__pycache__/
+*.pyc
+# Cloned repos (we track the tree, not their .git)
+EyeGestures/.git/
+# Optional: uncomment if you don't want to track the cloned library
+# GazeTracking/

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebGazer.js – Gaze test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+    }
+    h1 { margin-top: 0; }
+    .status {
+      padding: 0.5rem 1rem;
+      background: #16213e;
+      border-radius: 8px;
+      margin: 1rem 0;
+      min-height: 2rem;
+    }
+    .dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #e94560;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .dot.active { background: #0f0; box-shadow: 0 0 8px #0f0; }
+    #video {
+      display: block;
+      max-width: 100%;
+      border-radius: 8px;
+      background: #000;
+    }
+    .hint {
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>WebGazer.js – Gaze test</h1>
+  <p>Uses your webcam to estimate where you’re looking. Calibrate by clicking around the page while looking at the cursor.</p>
+  <div class="status" id="status">
+    <span class="dot" id="dot"></span>
+    <span id="statusText">Starting…</span>
+  </div>
+  <div id="gazeDisplay" class="status"></div>
+  <video id="video" width="640" height="480" autoplay playsinline muted></video>
+  <p class="hint">Allow camera access when prompted. Click in different areas to improve calibration. Gaze coordinates are in viewport pixels.</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/webgazer@3.5.3/dist/webgazer.js"></script>
+  <script>
+    const statusEl = document.getElementById("status");
+    const statusText = document.getElementById("statusText");
+    const dot = document.getElementById("dot");
+    const gazeDisplay = document.getElementById("gazeDisplay");
+    const video = document.getElementById("video");
+
+    function setStatus(text, active) {
+      statusText.textContent = text;
+      dot.classList.toggle("active", !!active);
+    }
+
+    // WebGazer needs to run in a secure context (HTTPS or localhost) and often
+    // wants the video element for the camera
+    webgazer
+      .setGazeListener(function (data, elapsedTime) {
+        if (data == null) return;
+        gazeDisplay.textContent = "Gaze: x = " + Math.round(data.x) + ", y = " + Math.round(data.y) + " (elapsed: " + Math.round(elapsedTime / 1000) + "s)";
+      })
+      .begin()
+      .then(function () {
+        setStatus("WebGazer running – move the mouse and click to calibrate", true);
+      })
+      .catch(function (err) {
+        setStatus("Error: " + (err.message || err), false);
+        console.error(err);
+      });
+  </script>
+</body>
+</html>

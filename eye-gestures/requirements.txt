@@ -1,0 +1,8 @@
+# EyeGestures (https://github.com/NativeSensors/EyeGestures)
+# Install from project root: pip install -r eye-gestures/requirements.txt
+# OpenCV/MediaPipe/sklearn are required at runtime but not always pulled by eyeGestures.
+# MediaPipe >=0.10.31 removed mp.solutions; EyeGestures needs 0.10.8.
+opencv-python
+mediapipe==0.10.8
+scikit-learn
+eyeGestures
