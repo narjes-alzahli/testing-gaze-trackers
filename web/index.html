@@ -32,11 +32,28 @@
       vertical-align: middle;
     }
     .dot.active { background: #0f0; box-shadow: 0 0 8px #0f0; }
-    #video {
-      display: block;
+    .camera-box {
+      margin-top: 1rem;
+      width: 640px;
+      height: 480px;
       max-width: 100%;
-      border-radius: 8px;
       background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Ensure WebGazer's video preview lives only inside the black box */
+    .camera-box video#webgazerVideoFeed,
+    .camera-box #webgazerVideoContainer {
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 auto !important;
+      display: block !important;
     }
     .hint {
       color: #888;
@@ -53,7 +70,7 @@
     <span id="statusText">Starting…</span>
   </div>
   <div id="gazeDisplay" class="status"></div>
-  <video id="video" width="640" height="480" autoplay playsinline muted></video>
+  <div id="cameraBox" class="camera-box"></div>
   <p class="hint">Allow camera access when prompted. Click in different areas to improve calibration. Gaze coordinates are in viewport pixels.</p>
 
   <script src="https://cdn.jsdelivr.net/npm/webgazer@3.5.3/dist/webgazer.js"></script>
@@ -62,15 +79,14 @@
     const statusText = document.getElementById("statusText");
     const dot = document.getElementById("dot");
     const gazeDisplay = document.getElementById("gazeDisplay");
-    const video = document.getElementById("video");
+    const cameraBox = document.getElementById("cameraBox");
 
     function setStatus(text, active) {
       statusText.textContent = text;
       dot.classList.toggle("active", !!active);
     }
 
-    // WebGazer needs to run in a secure context (HTTPS or localhost) and often
-    // wants the video element for the camera
+    // WebGazer needs to run in a secure context (HTTPS or localhost)
     webgazer
       .setGazeListener(function (data, elapsedTime) {
         if (data == null) return;
@@ -78,6 +94,29 @@
       })
       .begin()
       .then(function () {
+        // Move WebGazer's internal video preview into our black box
+        const videoFeed = document.getElementById("webgazerVideoFeed");
+        const videoContainer = document.getElementById("webgazerVideoContainer");
+        if (cameraBox) {
+          const target = videoContainer || videoFeed;
+          if (target) {
+            cameraBox.appendChild(target);
+          }
+        }
+
+        // Ensure the camera view is only visible inside the black box
+        if (videoFeed) {
+          videoFeed.style.position = "static";
+          videoFeed.style.top = "";
+          videoFeed.style.left = "";
+          videoFeed.style.right = "";
+          videoFeed.style.bottom = "";
+          videoFeed.style.margin = "0 auto";
+          videoFeed.style.width = "100%";
+          videoFeed.style.height = "100%";
+          videoFeed.style.display = "block";
+        }
+
         setStatus("WebGazer running – move the mouse and click to calibrate", true);
       })
       .catch(function (err) {

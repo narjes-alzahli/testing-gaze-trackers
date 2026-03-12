@@ -27,8 +27,9 @@ from eyeGestures import EyeGestures_v3
 
 # Smaller calibration circles (default 1000 → 150)
 gestures = EyeGestures_v3(calibration_radius=150)
-# Use 1 for built-in laptop camera (0 is often iPhone on Mac)
-cap = VideoCapture(1)
+# On Windows camera is usually 0; on Mac use 1 for built-in (0 is often iPhone)
+camera_index = 0 if sys.platform == "win32" else 1
+cap = VideoCapture(camera_index)
 
 x = np.arange(0, 1.1, 0.2)
 y = np.arange(0, 1.1, 0.2)

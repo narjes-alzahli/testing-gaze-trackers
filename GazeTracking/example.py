@@ -9,9 +9,16 @@ import cv2
 from gaze_tracking import GazeTracking
 
 gaze = GazeTracking()
-# On macOS use AVFoundation so the built-in camera works
-backend = cv2.CAP_AVFOUNDATION if sys.platform == "darwin" else cv2.CAP_ANY
+# On macOS use AVFoundation; on Windows use DirectShow to avoid MSMF errors
+if sys.platform == "darwin":
+    backend = cv2.CAP_AVFOUNDATION
+elif sys.platform == "win32":
+    backend = cv2.CAP_DSHOW
+else:
+    backend = cv2.CAP_ANY
 webcam = cv2.VideoCapture(0, backend)
+if sys.platform == "win32":
+    webcam.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
 # Warm-up: some cameras (e.g. on macOS) return empty frames at first
 time.sleep(0.5)

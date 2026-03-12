@@ -1,7 +1,10 @@
 .venv/
 .venv-eyegestures/
+.venv-ptgaze/
 __pycache__/
 *.pyc
+# Venvs inside external clones
+external/GazeFollower/.venv-gazefollower/
 # Cloned repos (we track the tree, not their .git)
 EyeGestures/.git/
 # Optional: uncomment if you don't want to track the cloned library

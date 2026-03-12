@@ -1,96 +1,67 @@
-# Gaze tracking tests
+# Gaze tracking for cursor control (accessibility)
 
-Test three ready-made gaze tracking options using your laptop camera (no custom ML). All use a normal webcam; no special hardware.
+Webcam-based gaze trackers with one launcher. No custom ML; no special hardware.
 
 ---
 
-## 1. GazeTracking (Python)
+## Run
 
-**Library:** [GazeTracking](https://github.com/antoinelame/GazeTracking) (OpenCV + dlib)  
-**Output:** Pupil position, gaze direction (left / center / right), blink detection.
-
-### Setup
+From the project root:
 
 ```bash
-cd /Users/narjes/gaze-track
+python run.py --list      # list experiments
+python run.py --id 5      # run one (e.g. 5 = GazeFollower gaze cursor on screen)
+```
+
+| ID | Experiment |
+|----|------------|
+| 1 | GazeTracking |
+| 2 | WebGazer.js (browser) |
+| 3 | EyeGestures |
+| 4 | GazeFollower quick_start |
+| 5 | GazeFollower pygame_example (gaze cursor on screen) |
+| 6 | GazeFollower psychopy_example |
+| 7 | GazeFollower poly_calibration_example |
+| 8 | PTGaze |
+
+---
+
+## Install (setup once per option)
+
+**1. GazeTracking** — Clone repo, create venv, install deps (needs CMake for dlib):
+
+```bash
 git clone https://github.com/antoinelame/GazeTracking.git
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv
+# Windows: .\.venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-**macOS (recommended):** use pre-built dlib to avoid CMake build errors:
+**2. WebGazer.js** — No install. `run.py --id 2` serves `web/` and opens the browser.
+
+**3. EyeGestures** — See [eye-gestures/README.md](eye-gestures/README.md). Venv `.venv-eyegestures`, then `pip install -r eye-gestures/requirements-repo-minimal.txt` and `pip install -e EyeGestures`.
+
+**4–7. GazeFollower** — Repo is in `external/GazeFollower`. Create venv and install:
 
 ```bash
-pip install -r requirements-macos.txt
+cd external/GazeFollower
+python -m venv .venv-gazefollower
+# Windows: .\.venv-gazefollower\Scripts\Activate.ps1
+# macOS/Linux: source .venv-gazefollower/bin/activate
+pip install -r requirements.txt
+pip install -e .
 ```
 
-**Other platforms:** install CMake, then `pip install -r requirements.txt`. If dlib fails to build on macOS, use `requirements-macos.txt` instead.
+Optional for examples 6 and 7: `pip install psychopy`, `pip install joblib scikit-learn`.
 
-### Run
-
-From the project root with venv activated:
+**8. PTGaze** — From project root:
 
 ```bash
-cd /Users/narjes/gaze-track
-source .venv/bin/activate
+python -m venv .venv-ptgaze
+# Windows: .\.venv-ptgaze\Scripts\Activate.ps1
+# macOS/Linux: source .venv-ptgaze/bin/activate
+pip install ptgaze
 ```
 
-**Demo with pupil coords (recommended on macOS):**
-
-```bash
-python python/example_macos.py
-```
-
-**With a specific camera index** (e.g. 0 = built-in, 1 = external):
-
-```bash
-CAMERA_INDEX=0 python python/example_macos.py
-```
-
-**Other run options:**
-
-- Simple gaze-only window: `python python/test_gaze.py`
-- Repo’s original example: `python GazeTracking/example.py`
-
-Press **Esc** in the window to quit (or Ctrl+C in the terminal).
-
----
-
-## 2. WebGazer.js (browser)
-
-**Library:** [WebGazer.js](https://webgazer.cs.brown.edu/) (JavaScript, runs in the browser)  
-**Output:** Gaze position (x, y) on the page; self-calibrates from clicks/cursor.
-
-### Setup
-
-No install. Serve the `web/` folder over HTTP (required for camera access).
-
-### Run
-
-```bash
-cd /Users/narjes/gaze-track/web
-npx serve .
-# or: python3 -m http.server 8080
-```
-
-Open the URL shown (e.g. http://localhost:3000) and allow camera access. Click around the page while looking at the cursor to calibrate.
-
----
-
-## 3. EyeGestures (Python) – gaze gestures
-
-**Library:** [EyeGestures](https://github.com/NativeSensors/EyeGestures) (MediaPipe + scikit-learn)  
-**Output:** Gaze point (x, y), fixation, saccades.
-
-**Setup and run:** See **[eye-gestures/README.md](eye-gestures/README.md)**. Recommended: clone the repo and run the official examples (`EyeGestures/examples/simple_example_v3.py`). Alternative: install from PyPI and use the script `eye-gestures/test_eyegestures.py`.
-
----
-
-## Summary
-
-|                | GazeTracking (Python) | WebGazer.js (browser) | EyeGestures (Python) |
-|----------------|------------------------|------------------------|------------------------|
-| **Install**    | Clone repo + pip       | None                   | Clone repo or pip; see eye-gestures/README.md |
-| **Output**     | Left/center/right, blink | (x, y) on screen     | (x, y), fixation, saccades |
-| **Calibration**| None                   | Clicks / cursor        | Gaze at window        |
-| **Use case**   | Desktop, scripts       | Web apps, studies      | Desktop, accessibility |
+Use `--device cpu` if you don’t have a GPU.
